@@ -140,7 +140,8 @@ class VirusTotalApp(ctk.CTk):
         self.clear_table()
 
     def load_csv(self):
-        file_path = filedialog.askopenfilename(title="Seleziona file di Log", filetypes=(("Tutti i file", "*.*"),))
+        file_path = filedialog.askopenfilename(title="Seleziona file di Log")
+        
         if not file_path: return
 
         self.clear_all_data()
@@ -159,7 +160,7 @@ class VirusTotalApp(ctk.CTk):
                     ports_in_line = []
                     
                     for item in items:
-                        cleaned_item = item.strip('"') 
+                        cleaned_item = item.strip('"')
                         if self._is_ip(cleaned_item):
                             ips_in_line.append(cleaned_item)
                         elif self._is_port(cleaned_item):
