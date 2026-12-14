@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.55" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield -->
+  <path d="M128 14 L222 48 Q228 50 228 57 V122 C228 182 186 222 128 244 C70 222 28 182 28 122 V57 Q28 50 34 48 Z"
+        fill="url(#body)"/>
+  <!-- Highlight on the upper half -->
+  <path d="M128 26 L216 58 V118 C216 128 215 136 213 144 Q128 112 43 144 C41 136 40 128 40 118 V58 Z"
+        fill="url(#shine)"/>
+  <!-- "H": two pillars joined by a traffic pulse -->
+  <rect x="74" y="72" width="22" height="112" rx="11" fill="#FFFFFF"/>
+  <rect x="160" y="72" width="22" height="112" rx="11" fill="#FFFFFF"/>
+  <polyline points="90,128 108,128 118,100 132,158 144,116 151,128 166,128"
+            fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Detection node -->
+  <circle cx="132" cy="158" r="9" fill="#22D3EE" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

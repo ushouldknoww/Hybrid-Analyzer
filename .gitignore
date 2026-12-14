@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-wal
+*.db-shm
+settings.json
+.env
+*.pcap
+*.pcapng
+!samples/demo.pcap
