@@ -15,6 +15,7 @@ from hybrid_analyzer.core.pcap import (
     parse_http_request,
     parse_tls_sni,
 )
+from make_demo_pcap import MAC_GATEWAY, MAC_HOST
 
 
 @pytest.fixture(scope="module")
@@ -22,6 +23,11 @@ def demo(tmp_path_factory):
     path = tmp_path_factory.mktemp("pcap") / "demo.pcap"
     wrpcap(str(path), make_demo_pcap.build())
     return analyze_pcap(path)
+
+
+def eth():
+    # Fixed addresses: an empty Ether() makes scapy send ARP requests when the file is written.
+    return Ether(src=MAC_HOST, dst=MAC_GATEWAY)
 
 
 def titles(findings):
@@ -99,16 +105,16 @@ def test_large_upload_detection():
 def test_bidirectional_traffic_is_one_conversation(tmp_path):
     packets = []
     for i in range(3):
-        a = Ether() / IP(src="10.0.0.2", dst="1.1.1.1") / UDP(sport=5555, dport=53) / DNS(qd=DNSQR(qname="a.example"))
+        a = eth() / IP(src="10.0.0.2", dst="1.1.1.1") / UDP(sport=5555, dport=53) / DNS(qd=DNSQR(qname="a.example"))
         b = (
-            Ether()
+            eth()
             / IP(src="1.1.1.1", dst="10.0.0.2")
             / UDP(sport=53, dport=5555)
             / DNS(qr=1, qd=DNSQR(qname="a.example"))
         )
         a.time, b.time = float(i), i + 0.5
         packets += [a, b]
-    tcp = Ether() / IP(src="10.0.0.2", dst="1.1.1.1") / TCP(sport=1234, dport=443, flags="PA") / Raw(b"x" * 10)
+    tcp = eth() / IP(src="10.0.0.2", dst="1.1.1.1") / TCP(sport=1234, dport=443, flags="PA") / Raw(b"x" * 10)
     tcp.time = 5.0
     packets.append(tcp)
     path = tmp_path / "small.pcap"

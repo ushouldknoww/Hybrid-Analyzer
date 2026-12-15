@@ -96,8 +96,12 @@ class SettingsStore:
         public = {k: v for k, v in asdict(settings).items() if k not in SECRET_ENV}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(public, indent=2), encoding="utf-8")
-        for name in SECRET_ENV:
-            self._set_secret(name, getattr(settings, name))
+        for name, env in SECRET_ENV.items():
+            value = getattr(settings, name)
+            # A key that comes from the environment is never copied into the keychain.
+            if value and value == os.environ.get(env):
+                continue
+            self._set_secret(name, value)
 
     def _get_secret(self, name: str) -> str | None:
         if not self._keyring:

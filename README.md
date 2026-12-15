@@ -9,8 +9,9 @@
 ![Version](https://img.shields.io/badge/version-1.0-3B82F6)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Qt](https://img.shields.io/badge/UI-PySide6%20%28Qt%206%29-41CD52?logo=qt&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-48%20passing-10B981)
+![Tests](https://img.shields.io/badge/tests-49%20passing-10B981)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/ushouldknoww/Hybrid-Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/ushouldknoww/Hybrid-Analyzer/actions/workflows/ci.yml)
 
 <img src="docs/screenshots/01-overview.png" width="900" alt="Overview dashboard">
 
@@ -108,7 +109,7 @@ pip install -e ".[dev]"
 hybrid-analyzer                                      # or: python -m hybrid_analyzer
 ```
 
-Try it without any API key: open **Traffic Analysis** and load `samples/demo.pcap`, a synthetic capture that triggers every heuristic (regenerate it with `python scripts/make_demo_pcap.py`).
+Try it without any API key: open **Traffic Analysis** and load `samples/demo.pcap`, a synthetic capture that triggers every heuristic except the large upload, which would need 20 MiB of traffic (regenerate it with `python scripts/make_demo_pcap.py`).
 
 > The app only reads capture files, so it needs no administrator rights. Record traffic with Wireshark or `tcpdump -w capture.pcap`.
 
@@ -124,7 +125,7 @@ Try it without any API key: open **Traffic Analysis** and load `samples/demo.pca
 ## Development
 
 ```bash
-pytest            # 48 tests: parsers, heuristics, API clients (mocked), cache, GUI end-to-end (offscreen)
+pytest            # 49 tests: parsers, heuristics, API clients (mocked), cache, GUI end-to-end (offscreen)
 ruff check . && ruff format --check .
 QT_QPA_PLATFORM=offscreen python scripts/ui_screenshots.py docs/screenshots   # regenerate screenshots
 ```

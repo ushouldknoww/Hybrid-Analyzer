@@ -55,6 +55,28 @@ def test_settings_store_keeps_secrets_out_of_the_file(tmp_path, monkeypatch):
     assert loaded.virustotal_key == "from-env"
 
 
+def test_settings_store_does_not_copy_environment_keys_to_the_keychain(tmp_path, monkeypatch):
+    stored = {}
+
+    class FakeKeyring:
+        def get_password(self, service, name):
+            return stored.get(name)
+
+        def set_password(self, service, name, value):
+            stored[name] = value
+
+        def delete_password(self, service, name):
+            stored.pop(name, None)
+
+    monkeypatch.setenv("VT_API_KEY", "from-env")
+    store = SettingsStore(tmp_path / "settings.json", use_keyring=False)
+    store._keyring = FakeKeyring()
+    settings = store.load()
+    settings.abuseipdb_key = "typed"
+    store.save(settings)
+    assert stored == {"abuseipdb_key": "typed"}
+
+
 def test_settings_store_ignores_corrupt_file(tmp_path):
     path = tmp_path / "settings.json"
     path.write_text("{not json")

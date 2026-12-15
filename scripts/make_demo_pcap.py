@@ -49,6 +49,12 @@ def client_hello(server_name: str) -> bytes:
     return b"\x16\x03\x01" + struct.pack("!H", len(handshake)) + handshake
 
 
+# Fixed, locally administered addresses. With Ether() left empty, scapy resolves the MAC of every
+# packet when it writes the file, which sends ARP requests on the real network and waits for each.
+MAC_HOST = "02:00:00:00:00:01"
+MAC_GATEWAY = "02:00:00:00:00:02"
+
+
 class Capture:
     def __init__(self, start: float = 1_765_700_000.0):
         self.packets = []
@@ -56,7 +62,7 @@ class Capture:
         self.sport = 50000
 
     def add(self, pkt, at: float | None = None):
-        pkt = Ether() / pkt
+        pkt = Ether(src=MAC_HOST, dst=MAC_GATEWAY) / pkt
         pkt.time = self.t if at is None else at
         self.packets.append(pkt)
         if at is None:
